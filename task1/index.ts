@@ -36,19 +36,26 @@ function part2() {
 	const input = readInput();
 	const lines = input.split("\n");
 
+	const rightMap: Record<string, number> = {};
+
+	for (const line of lines) {
+		const [_, right] = line.split(/\s+/);
+		if (!right) continue;
+
+		if (!rightMap[right]) {
+			rightMap[right] = 0;
+		}
+		rightMap[right]++;
+	}
+
 	let totalSimilarityScore = 0;
 	for (const line of lines) {
 		const [left, _] = line.split(/\s+/);
-		if (!left || !_) continue;
-
-		let appearances = 0;
-		for (const line of lines) {
-			const [_, right] = line.split(/\s+/);
-			if (right === left) {
-				appearances++;
-			}
+		if (!left) continue;
+		let leftInt = parseInt(left);
+		if (rightMap[left]) {
+			totalSimilarityScore += rightMap[left] * leftInt;
 		}
-		totalSimilarityScore += appearances * parseInt(left);
 	}
 
 	return totalSimilarityScore;
