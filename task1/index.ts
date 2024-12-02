@@ -1,11 +1,4 @@
-import fs from "fs";
-
-function readInput() {
-	return fs.readFileSync(
-		process.argv.includes("--example") ? "input-example.txt" : "input.txt",
-		"utf8",
-	);
-}
+import { readInput } from "../read";
 
 function part1() {
 	const input = readInput();
@@ -68,4 +61,3 @@ console.timeEnd("Part1");
 console.time("Part2");
 console.log(part2());
 console.timeEnd("Part2");
-
